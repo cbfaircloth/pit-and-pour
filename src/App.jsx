@@ -16,6 +16,7 @@ import Esquites from "./pages/Esquites";
 import BirdDogSelectReserve from "./pages/BirdDogSelectReserve";
 import PenelopeBarrelStrength from "./pages/PenelopeBarrelStrength";
 import FlightLQRHouse from "./pages/FlightLQRHouse";
+import GreenRiverWheated from "./pages/GreenRiverWheated";
 import Footer from "./components/Footer";
 import CollectionPage from "./components/CollectionPage";
 import About from "./pages/About";
@@ -261,8 +262,12 @@ if (
     );
   }
 
-  // Flight by LQR House bourbon review
-  if (location.pathname === "/weekend-pour/flight-lqr-house") {
+  const BourbonReview = {
+    "/weekend-pour/flight-lqr-house": FlightLQRHouse,
+    "/weekend-pour/green-river-wheated": GreenRiverWheated,
+  }[location.pathname];
+
+  if (BourbonReview) {
     return (
       <div>
         <div
@@ -284,7 +289,7 @@ if (
           </button>
         </div>
 
-        <FlightLQRHouse />
+        <BourbonReview />
         <Footer />
       </div>
     );

@@ -27,4 +27,13 @@ export const bourbonReviews = [
     image: "/images/bourbon/flight-lqr-house.jpg",
     url: "/weekend-pour/flight-lqr-house",
   },
+  {
+    id: "green-river-wheated",
+    publishOrder: 4,
+    title: "Green River Wheated Bourbon",
+    description:
+      "A soft, sweet $34.95 pour with honey and maple on the nose, a kick of spice on the finish, and a gentle burn that fades as the ice melts.",
+    image: "/images/bourbon/greenriver-bottle-glass-ice.jpg",
+    url: "/weekend-pour/green-river-wheated",
+  },
 ];
