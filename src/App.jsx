@@ -5,7 +5,7 @@ import './Christmas.css';
 import ChristmasSnowfall from "./components/ChristmasSnowfall";
 import GrillAmbience from "./components/GrillAmbience";
 
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import SpareRibs from "./pages/SpareRibs";
 import StLouisCherryColaRibs from "./pages/StLouisCherryColaRibs";
 import CheesySausagePotatoes from "./pages/CheesySausagePotatoes";
@@ -154,18 +154,11 @@ if (id === "esquites") {
 }
 
 
-            if (id === "bird-dog-select-reserve") {
-              navigate("/weekend-pour/bird-dog-select-reserve");
+            const review = bourbonReviews.find((item) => item.id === id);
+            if (review) {
+              navigate(review.url);
               window.scrollTo(0, 0);
             }
-            if (id === "penelope-barrel-strength") {
-  navigate("/weekend-pour/penelope-barrel-strength");
-  window.scrollTo(0, 0);
-}
-if (id === "flight-lqr-house") {
-  navigate("/weekend-pour/flight-lqr-house");
-  window.scrollTo(0, 0);
-}
           }}
         />
         <Footer />
@@ -627,17 +620,16 @@ if (
               id="weekend-pour"
               className="feature-card"
             >
-              <img
-  src={
-    latestBourbonReview?.image ||
-    "/images/bourbon/birddog-bourbon.jpeg"
-  }
-  alt={
-    latestBourbonReview?.title ||
-    "The Weekend Pour"
-  }
-  className="feature-photo"
-/> 
+              <Link
+                to={latestBourbonReview?.url || "/weekend-pour"}
+                onClick={() => window.scrollTo(0, 0)}
+              >
+                <img
+                  src={latestBourbonReview?.image || "/images/bourbon/birddog-bourbon.jpeg"}
+                  alt={latestBourbonReview?.title || "The Weekend Pour"}
+                  className="feature-photo"
+                />
+              </Link>
 
               <h3>The Weekend Pour</h3>
 
