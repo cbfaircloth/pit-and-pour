@@ -1,9 +1,11 @@
 
+import { formatSmokehouseRecipeLabel } from "../data/recipes";
+
 export default function SpareRibs() {
   return (
     <article className="smokehouse-article">
       <p className="article-category">
-        THE SMOKEHOUSE · RECIPE #001
+        {formatSmokehouseRecipeLabel(1)}
       </p>
 
       <h1>Backyard Smoked Spare Ribs</h1>

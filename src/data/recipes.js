@@ -1,4 +1,8 @@
 
+export function formatSmokehouseRecipeLabel(recipeNumber) {
+  return `THE SMOKEHOUSE · RECIPE #${String(recipeNumber).padStart(3, "0")}`;
+}
+
 export const birriaPulledPork = {
   id: "pecan-smoked-birria-pulled-pork",
   publishOrder: 8,

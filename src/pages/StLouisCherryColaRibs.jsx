@@ -4,6 +4,7 @@ import { SmokehouseRecipe } from "../components/RecipeTemplate";
 export default function StLouisCherryColaRibs() {
   return (
     <SmokehouseRecipe
+      recipeNumber={2}
       title="St. Louis Style Smoked Cherry Cola Spare Ribs"
       introduction="I decided to switch things up with these spare ribs. I trimmed two racks St. Louis style, seasoned them with Fire & Smoke Society Cherry Cola rub, and fired up the Traeger with pecan pellets. I also threw in a smoke tube loaded with pecan pellets for some extra smoke. After wrapping them with Country Crock, honey, brown sugar, and apple juice, I finished them with Blues Hog Raspberry Chipotle BBQ sauce. The result? Sweet, smoky ribs with a little heat and meat that practically came off the bone!"
       photos={[

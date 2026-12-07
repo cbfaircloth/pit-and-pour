@@ -180,6 +180,7 @@ const tips = [
 export default function PecanSmokedBirriaPulledPork() {
   return (
     <SmokehouseRecipe
+      recipeNumber={3}
       title={birriaPulledPork.title}
       introduction={
         <>

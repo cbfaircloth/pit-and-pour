@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { formatSmokehouseRecipeLabel } from "../data/recipes";
 
 export default function RecipeTemplate({
   category,
@@ -166,6 +167,12 @@ export default function RecipeTemplate({
   );
 }
 
-export function SmokehouseRecipe(props) {
-  return <RecipeTemplate category="THE SMOKEHOUSE / BBQ RECIPES" {...props} smokehouse />;
+export function SmokehouseRecipe({ recipeNumber, ...props }) {
+  return (
+    <RecipeTemplate
+      {...props}
+      category={formatSmokehouseRecipeLabel(recipeNumber)}
+      smokehouse
+    />
+  );
 }
