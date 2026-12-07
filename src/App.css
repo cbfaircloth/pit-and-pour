@@ -473,6 +473,10 @@
   color: #f3ebdd;
 }
 
+.recipe-details ol li > p {
+  margin: 0.75em 0 0;
+}
+
 .recipe-details p,
 .smokehouse-article > p {
   max-width: 850px;
@@ -1341,9 +1345,16 @@
   }
 
   /* Keep cooking steps together */
+  .recipe-details ol li,
   .recipe-instructions li {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  body .recipe-details ol li::before {
+    background: transparent !important;
+    border: 1px solid;
+    color: #000 !important;
   }
 
   /* Avoid printing colored panels */
@@ -1888,4 +1899,22 @@
 
 .bourbon-review-template .recipe-info-grid {
   margin-top: 0;
+}
+/* Full photographs on recipes and their collection cards */
+.collection-card img.uncropped-recipe-thumbnail,
+.feature-photo.uncropped-recipe-thumbnail {
+  object-fit: contain;
+  background: #222426;
+}
+
+@media print {
+  .recipe-content .recipe-info-item {
+    background: transparent !important;
+    color: #000 !important;
+  }
+
+  .recipe-content .recipe-info-item span,
+  .recipe-instructions h3 {
+    color: #000 !important;
+  }
 }

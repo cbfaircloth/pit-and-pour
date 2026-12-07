@@ -210,6 +210,7 @@ const availableTags = isRecipeCollection
                   <img
                     src={item.image}
                     alt={item.title}
+                    className={item.uncroppedImage ? "uncropped-recipe-thumbnail" : undefined}
                   />
                 )}
 

@@ -1,5 +1,19 @@
 
+export const birriaPulledPork = {
+  id: "pecan-smoked-birria-pulled-pork",
+  publishOrder: 8,
+  title: "Pecan-Smoked Birria Pulled Pork",
+  description: "Traditional pulled pork with a Mexican-inspired twist. Seasoned overnight with chipotle adobo, Cholula and birria seasoning, slow-smoked over pecan and finished in a flavorful birria braise until fall-apart tender.",
+  image: "/images/food/birria-pulled-pork.jpg",
+  category: "smokehouse",
+  uncroppedImage: true,
+  url: "/smokehouse/pecan-smoked-birria-pulled-pork",
+  ingredients: ["pork shoulder", "Boston butt", "birria seasoning", "adobo sauce", "Cholula", "chipotle", "beef broth", "white onion", "garlic", "bay leaves", "pecan pellets"],
+  tags: ["Pork", "Mexican Inspired", "Pellet Smoker", "Pecan Smoke", "Low & Slow"],
+};
+
 export const recipes = [
+  birriaPulledPork,
   {
     id: "cheesy-beef-rice",
     publishOrder: 2,

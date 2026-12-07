@@ -8,6 +8,7 @@ import GrillAmbience from "./components/GrillAmbience";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import SpareRibs from "./pages/SpareRibs";
 import StLouisCherryColaRibs from "./pages/StLouisCherryColaRibs";
+import PecanSmokedBirriaPulledPork from "./pages/PecanSmokedBirriaPulledPork";
 import CheesySausagePotatoes from "./pages/CheesySausagePotatoes";
 import CheesyBeefRice from "./pages/CheesyBeefRice";
 import KoreanBeefBowl from "./pages/KoreanBeefBowl";
@@ -20,7 +21,7 @@ import GreenRiverWheated from "./pages/GreenRiverWheated";
 import Footer from "./components/Footer";
 import CollectionPage from "./components/CollectionPage";
 import About from "./pages/About";
-import { recipes } from "./data/recipes";
+import { birriaPulledPork, recipes } from "./data/recipes";
 import { bourbonReviews } from "./data/bourbonReviews";
 import RecipeHeader from "./components/RecipeHeader";
 import ContentWithReactions from "./components/ContentWithReactions";
@@ -119,6 +120,11 @@ function AppContent() {
             window.scrollTo(0, 0);
           }}
           onSelect={(id) => {
+            if (id === birriaPulledPork.id) {
+              navigate(birriaPulledPork.url);
+              window.scrollTo(0, 0);
+            }
+
             if (id === "spare-ribs") {
               navigate("/smokehouse/spare-ribs");
               window.scrollTo(0, 0);
@@ -400,8 +406,12 @@ if (
     );
   }
 
-  // St. Louis Style Smoked Cherry Cola Spare Ribs recipe
-  if (location.pathname === "/smokehouse/st-louis-cherry-cola-spare-ribs") {
+  const SmokehouseRecipe = {
+    [birriaPulledPork.url]: PecanSmokedBirriaPulledPork,
+    "/smokehouse/st-louis-cherry-cola-spare-ribs": StLouisCherryColaRibs,
+  }[location.pathname];
+
+  if (SmokehouseRecipe) {
     return (
       <div className="recipe-page">
         <div className="recipe-page-container">
@@ -418,7 +428,7 @@ if (
           </button>
 
           <ContentWithReactions>
-            <StLouisCherryColaRibs />
+            <SmokehouseRecipe />
           </ContentWithReactions>
         </div>
         <Footer />
@@ -551,7 +561,9 @@ if (
                   latestSmokehouseRecipe?.title ||
                   "The Smokehouse"
                 }
-                className="feature-photo"
+                className={latestSmokehouseRecipe?.uncroppedImage
+                  ? "feature-photo uncropped-recipe-thumbnail"
+                  : "feature-photo"}
               />
 
               <h3>The Smokehouse</h3>

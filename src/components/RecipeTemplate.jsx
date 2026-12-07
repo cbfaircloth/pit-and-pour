@@ -3,13 +3,18 @@ import { useEffect, useState } from "react";
 
 export default function RecipeTemplate({
   category,
+  smokehouse = false,
   title,
   introduction,
   photos = [],
+  details = [],
   ingredients = [],
+  ingredientGroups = [],
   steps = [],
   tipTitle = "A Little Tip From My Kitchen",
   tips = [],
+  children,
+  closingNote,
 }) {
   const [enlargedPhoto, setEnlargedPhoto] = useState(null);
 
@@ -30,8 +35,8 @@ export default function RecipeTemplate({
   }, [enlargedPhoto]);
 
   return (
-    <div className="recipe-content">
-      <p className="recipe-category">{category}</p>
+    <article className={smokehouse ? "recipe-content smokehouse-article" : "recipe-content"}>
+      <p className={smokehouse ? "recipe-category article-category" : "recipe-category"}>{category}</p>
 
       <h1>{title}</h1>
 
@@ -43,7 +48,18 @@ export default function RecipeTemplate({
         🖨️ Print Recipe
       </button>
 
-      <p className="recipe-intro">{introduction}</p>
+      <p className={smokehouse ? "recipe-intro article-intro" : "recipe-intro"}>{introduction}</p>
+
+      {details.length > 0 && (
+        <div className="recipe-info">
+          {details.map(([label, value]) => (
+            <div className="recipe-info-item" key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
 
       {photos.length > 0 && (
         <section className="recipe-gallery kitchen-gallery">
@@ -52,14 +68,10 @@ export default function RecipeTemplate({
               <button
                 type="button"
                 className="kitchen-photo-button"
-                onClick={() => setEnlargedPhoto(photo.src)}
-                aria-label={`Enlarge ${title} photo`}
+                onClick={() => setEnlargedPhoto(photo)}
+                aria-label={`Enlarge photo of ${photo.alt || title}`}
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt || title}
-                  loading="lazy"
-                />
+                <img src={photo.src} alt={photo.alt || title} loading="lazy" />
               </button>
 
               <div className="recipe-gallery-caption">
@@ -75,25 +87,40 @@ export default function RecipeTemplate({
         </section>
       )}
 
-      <section className="recipe-instructions">
+      <section className={smokehouse ? "recipe-instructions recipe-details" : "recipe-instructions"}>
         <h2>What You'll Need</h2>
 
-        <ul>
-          {ingredients.map((ingredient, index) => (
-            <li key={index}>{ingredient}</li>
-          ))}
-        </ul>
+        {ingredientGroups.length > 0 ? (
+          ingredientGroups.map(({ title, items }) => (
+            <section key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map((ingredient) => <li key={ingredient}>{ingredient}</li>)}
+              </ul>
+            </section>
+          ))
+        ) : (
+          <ul>
+            {ingredients.map((ingredient, index) => <li key={index}>{ingredient}</li>)}
+          </ul>
+        )}
 
         <h2>Let's Get Cooking</h2>
 
-        <ol>
-          {steps.map((step, index) => (
-            <li key={index}>
-              <strong>{step.title}</strong>
-              <p>{step.description}</p>
-            </li>
-          ))}
+        <ol role={smokehouse ? "list" : undefined}>
+          {steps.map(({ title, description }) => {
+            const paragraphs = [description].flat();
+            return (
+              <li key={title}>
+                <strong>{title}{smokehouse && "."}</strong>
+                {smokehouse && <> {paragraphs.shift()}</>}
+                {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </li>
+            );
+          })}
         </ol>
+
+        {children}
 
         {tips.length > 0 && (
           <>
@@ -103,6 +130,7 @@ export default function RecipeTemplate({
             ))}
           </>
         )}
+        {closingNote && <p>{closingNote}</p>}
       </section>
 
       {enlargedPhoto && (
@@ -128,12 +156,16 @@ export default function RecipeTemplate({
             </button>
 
             <img
-              src={enlargedPhoto}
-              alt={`Enlarged ${title} photograph`}
+              src={enlargedPhoto.src}
+              alt={enlargedPhoto.alt || title}
             />
           </div>
         </div>
       )}
-    </div>
+    </article>
   );
+}
+
+export function SmokehouseRecipe(props) {
+  return <RecipeTemplate category="THE SMOKEHOUSE / BBQ RECIPES" {...props} smokehouse />;
 }
