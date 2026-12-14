@@ -16,7 +16,22 @@ export const birriaPulledPork = {
   tags: ["Pork", "Mexican Inspired", "Pellet Smoker", "Pecan Smoke", "Low & Slow"],
 };
 
+export const southernCheesyCottagePie = {
+  id: "southern-cheesy-cottage-pie",
+  publishOrder: 9,
+  title: "Southern Cheesy Cottage Pie",
+  description:
+    "Seasoned ground beef and mixed vegetables in brown gravy, topped with garlic jalapeño mashed potatoes and sharp cheddar.",
+  image: "/images/food/cottage-pie-oven.jpg",
+  category: "kitchen",
+  uncroppedImage: true,
+  url: "/kitchen/southern-cheesy-cottage-pie",
+  ingredients: ["ground beef", "mixed vegetables", "brown gravy", "russet potatoes", "sharp cheddar", "Garlic Butter Rub", "Garlic Jalapeño Rub"],
+  tags: ["Beef", "Budget Friendly", "Family Dinner"],
+};
+
 export const recipes = [
+  southernCheesyCottagePie,
   birriaPulledPork,
   {
     id: "cheesy-beef-rice",

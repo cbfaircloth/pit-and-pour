@@ -11,6 +11,7 @@ import StLouisCherryColaRibs from "./pages/StLouisCherryColaRibs";
 import PecanSmokedBirriaPulledPork from "./pages/PecanSmokedBirriaPulledPork";
 import CheesySausagePotatoes from "./pages/CheesySausagePotatoes";
 import CheesyBeefRice from "./pages/CheesyBeefRice";
+import SouthernCheesyCottagePie from "./pages/SouthernCheesyCottagePie";
 import KoreanBeefBowl from "./pages/KoreanBeefBowl";
 import MexicanPizza from "./pages/MexicanPizza";
 import Esquites from "./pages/Esquites";
@@ -21,7 +22,7 @@ import GreenRiverWheated from "./pages/GreenRiverWheated";
 import Footer from "./components/Footer";
 import CollectionPage from "./components/CollectionPage";
 import About from "./pages/About";
-import { birriaPulledPork, recipes } from "./data/recipes";
+import { birriaPulledPork, recipes, southernCheesyCottagePie } from "./data/recipes";
 import { bourbonReviews } from "./data/bourbonReviews";
 import RecipeHeader from "./components/RecipeHeader";
 import ContentWithReactions from "./components/ContentWithReactions";
@@ -132,6 +133,11 @@ function AppContent() {
 
             if (id === "st-louis-cherry-cola-spare-ribs") {
               navigate("/smokehouse/st-louis-cherry-cola-spare-ribs");
+              window.scrollTo(0, 0);
+            }
+
+            if (id === southernCheesyCottagePie.id) {
+              navigate(southernCheesyCottagePie.url);
               window.scrollTo(0, 0);
             }
 
@@ -318,6 +324,33 @@ if (
             <CheesyBeefRice />
           </ContentWithReactions>
         </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  // Southern Cheesy Cottage Pie recipe
+  if (location.pathname === southernCheesyCottagePie.url) {
+    return (
+      <div className="recipe-page">
+        <div className="recipe-page-container">
+          <RecipeHeader />
+          <button
+            type="button"
+            className="recipe-button recipe-back-button"
+            onClick={() => {
+              navigate("/kitchen");
+              window.scrollTo(0, 0);
+            }}
+          >
+            ← Back to The Kitchen
+          </button>
+
+          <ContentWithReactions>
+            <SouthernCheesyCottagePie />
+          </ContentWithReactions>
+        </div>
+
         <Footer />
       </div>
     );
@@ -602,7 +635,9 @@ if (
                   latestKitchenRecipe?.title ||
                   "The Kitchen"
                 }
-                className="feature-photo"
+                className={latestKitchenRecipe?.uncroppedImage
+                  ? "feature-photo uncropped-recipe-thumbnail"
+                  : "feature-photo"}
               />
 
               <h3>The Kitchen</h3>
