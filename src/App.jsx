@@ -2,6 +2,8 @@
 import './App.css'
 import './NewYear.css';
 
+import { useLayoutEffect } from 'react'
+import useNewYearTheme from './useNewYearTheme'
 import Fireworks from "./components/Fireworks";
 import NewYear from "./components/NewYear";
 import GrillAmbience from "./components/GrillAmbience";
@@ -703,10 +705,16 @@ if (
 }
 
 function App() {
+  const seasonal = useNewYearTheme()
+  useLayoutEffect(() => {
+    document.body.classList.toggle('new-year', seasonal)
+    return () => document.body.classList.remove('new-year')
+  }, [seasonal])
+
   return (
     <>
       <AppContent />
-      <Fireworks />
+      {seasonal && <Fireworks />}
     </>
   );
 }

@@ -1,3 +1,4 @@
+import useNewYearTheme from '../useNewYearTheme'
 import { useEffect, useId, useState } from 'react'
 
 // January 1 at midnight in New York (EST).
@@ -6,6 +7,8 @@ const secondsLeft = () => Math.max(0, Math.ceil((midnight - Date.now()) / 1000))
 
 export default function NewYear({ home = false }) {
   const [left, setLeft] = useState(secondsLeft)
+  const seasonal = useNewYearTheme()
+  const celebrating = seasonal && left === 0
   const clip = useId()
   useEffect(() => {
     let timer
@@ -26,8 +29,8 @@ export default function NewYear({ home = false }) {
   const units = [Math.floor(left / 86400), Math.floor(left / 3600) % 24,
     Math.floor(left / 60) % 60, left % 60]
   return <>
-    <svg className={home ? 'brand-logo' : 'recipe-brand-logo'} viewBox="0 -21 400 154"
-      role="img" aria-label={'Pit & Pour — Smoke, Food, Bourbon' + (left ? '' : ' — Happy 2027! Fire in a top hat and a champagne toast')}>
+    <svg className={home ? 'brand-logo' : 'recipe-brand-logo'} viewBox={seasonal ? '0 -21 400 154' : '0 0 400 133'}
+      role="img" aria-label={'Pit & Pour — Smoke, Food, Bourbon' + (!celebrating ? '' : ' — Happy 2027! Fire in a top hat and a champagne toast')}>
       <defs>
         <clipPath id={clip}><rect width="400" height="54.6"/></clipPath>
         <linearGradient id={clip + '-cream'} x2="0" y2="1">
@@ -40,7 +43,7 @@ export default function NewYear({ home = false }) {
         </linearGradient>
         <path id={clip + '-P'} d="M0 0H39Q65 0 65 26Q65 53 39 53H25V71Q25 78 28 80H0Q3 78 3 71V9Q3 2 0 0ZM25 17V37H35Q43 37 43 27Q43 17 35 17Z"/>
       </defs>
-      {left > 0 && <image href="/images/branding/pit-and-pour-logo.png" width="400" height="133.2"
+      {!celebrating && <image href="/images/branding/pit-and-pour-logo.png" width="400" height="133.2"
         clipPath={'url(#' + clip + ')'}/>}
       {/* Flared lettering modeled on the holiday wordmark, without snow or lights. */}
       <g transform="translate(44 57) scale(.6 .55)" fill={'url(#' + clip + '-cream)'}
@@ -58,7 +61,7 @@ export default function NewYear({ home = false }) {
       <path d="M44 107H356" stroke="#ffbf56" strokeWidth="1.4"/>
       <text x="200" y="123" textAnchor="middle" textLength="266" lengthAdjust="spacing"
         fill="#ffe7b8" fontFamily="Arial, sans-serif" fontWeight="bold" fontSize="13">SMOKE • FOOD • BOURBON</text>
-      {!left && <>
+      {celebrating && <>
         <path d="M100 52 Q200 22 300 52 Q200 37 100 52" fill="#ed8834"/>
         <path fill="#ed8834" stroke="#251d26" strokeWidth="2" d="M184 55C160 51 161 32 174 20Q171 28 174 32C176 22 191 20 185 4C201 14 190 23 198 32Q196 26 199 20C199 32 216 46 188 55Z"/>
         <path fill="#ffb441" stroke="#45232a" strokeWidth="1.6" d="M185 55Q170 49 184 33L191 24C186 39 201 43 189 54Z"/>
@@ -78,7 +81,7 @@ export default function NewYear({ home = false }) {
           <circle key={y} cx={x} cy={y} r="1.25"/>)}</g>
       </>}
     </svg>
-    {home && <div className="toast">
+    {home && seasonal && <div className="toast">
       <div aria-live="polite">{left ? 'Countdown to 2027 · Eastern time' : 'Happy New Year · 2027'}</div>
       {left > 0 && <div className="clock27" role="timer">
         {units.map((value,i) => <span key={i}><b>{String(value).padStart(2,'0')}</b>
