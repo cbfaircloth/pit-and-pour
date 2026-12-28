@@ -1,3 +1,4 @@
+import NewYear from "./NewYear";
 import { useNavigate } from "react-router-dom";
 
 export default function RecipeHeader() {
@@ -14,11 +15,7 @@ export default function RecipeHeader() {
         }}
         aria-label="Return to Pit & Pour homepage"
       >
-        <img
-          src="/images/branding/pit-and-pour-christmas.png"
-          alt="Pit & Pour"
-          className="recipe-brand-logo"
-        />
+        <NewYear />
       </button>
 
       <p className="recipe-brand-tagline">

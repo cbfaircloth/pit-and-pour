@@ -1,0 +1,75 @@
+.welcome {
+  background: url('/burst.svg') left -5vw top 3% / min(34vw,480px) auto no-repeat,
+    url('/burst.svg') right -3vw top 19% / min(27vw,400px) auto no-repeat,
+    radial-gradient(ellipse at 50% 30%, #302330, #111526 58%, #090c15);
+}
+.welcome .brand-logo { margin-bottom: 16px }
+.toast {
+  color: #ffd58b;
+  font: bold clamp(10px, 2vw, 13px) Arial,sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin: 0 auto 26px;
+}
+.clock27 {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  max-width: 410px;
+  margin: 12px auto 0;
+  padding: 10px 0 14px;
+  border-block: 1px solid #f3bd614d;
+  font-size: clamp(9px,2vw,11px);
+  letter-spacing: .09em;
+}
+.clock27 span + span { border-left: 1px solid #f3bd614d }
+.clock27 b {
+  display:block;
+  color:#fff5e2;
+  font: normal clamp(32px,7vw,48px)/1.15 Georgia,serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.recipe-brand-home { width: min(100%,340px) }
+.recipe-brand-logo { margin:auto }
+@media(max-width:760px){
+  .welcome {background-position:left -8vw top -3vw,right -5vw top 2vw,center}
+}
+
+@media screen {
+  #root, #root :where(p,li,div,section,article,footer,main,small,label,span,td,dd,time) {
+    color: #f3d699;
+  }
+  #root :is(h1,h2,h3,h4,h5,h6,strong,b,button,a,input,select,textarea,dt,th,.toast,.tagline,.recipe-brand-tagline,.eyebrow),
+  #root :is(h1,h2,h3,h4,button,a,.toast) :is(span,div,b) {
+    color: #ffd27a;
+  }
+  #root :is(a,button):hover { color: #fff0bd; border-color: #ffe1a2 }
+  #root :is(.welcome-links a,.recipe-tag-button,.recipe-clear-filters,.grill-ambience-button,.about-social-links a) {
+    border-color: #dfb467;
+  }
+  #root :is(.recipe-button,.recipe-tag-button.active,.welcome-links a:hover,.about-social-links a:hover,.recipe-clear-filters:hover,.grill-ambience-button:hover,.bourbon-lightbox-close:hover) {
+    background: #ffd27a;
+    border-color: #ffd27a;
+    color: #191420;
+  }
+  #root .recipe-button:hover { background: #ffe6ae }
+  #root input::placeholder { color: #d1b787 }
+  .fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .44;
+    mask-image: linear-gradient(to right, black, transparent 26% 74%, black);
+  }
+  #root:has(.welcome) .fireworks { opacity: .9 }
+  @media(max-width:760px) {
+    #root:has(.welcome) .fireworks { opacity: .55 }
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .welcome { background: radial-gradient(ellipse at 50% 30%, #302330, #111526 58%, #090c15) }
+}
+@media print, (prefers-reduced-motion:reduce) {
+  .fireworks { display:none }
+}

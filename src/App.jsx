@@ -1,8 +1,9 @@
 
 import './App.css'
-import './Christmas.css';
+import './NewYear.css';
 
-import ChristmasSnowfall from "./components/ChristmasSnowfall";
+import Fireworks from "./components/Fireworks";
+import NewYear from "./components/NewYear";
 import GrillAmbience from "./components/GrillAmbience";
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
@@ -44,8 +45,6 @@ function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
 
-    // Temporary Christmas theme
-  document.body.classList.add("christmas-theme");
 
   const collections = {
     smokehouse: {
@@ -532,11 +531,7 @@ if (
 
       <main id="home" className="welcome">
         <div className="welcome-content">
-          <img
-            src="/images/branding/pit-and-pour-christmas.png"
-            alt="Pit & Pour — Smoke, Food & Bourbon"
-            className="brand-logo"
-          />
+          <NewYear home />
 
           <p className="tagline">
             Smoke Has a Story. So Does Every Pour.
@@ -710,8 +705,8 @@ if (
 function App() {
   return (
     <>
-      <ChristmasSnowfall />
       <AppContent />
+      <Fireworks />
     </>
   );
 }
