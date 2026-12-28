@@ -28,9 +28,36 @@ export default function NewYear({ home = false }) {
   return <>
     <svg className={home ? 'brand-logo' : 'recipe-brand-logo'} viewBox="0 -21 400 154"
       role="img" aria-label={'Pit & Pour — Smoke, Food, Bourbon' + (left ? '' : ' — Happy 2027! Fire in a top hat and a champagne toast')}>
-      <clipPath id={clip}><path d="M0 55H400V134H0Z"/></clipPath>
-      <image href="/images/branding/pit-and-pour-logo.png" width="400" height="133.2"
-        clipPath={left ? undefined : 'url(#' + clip + ')'}/>
+      <defs>
+        <clipPath id={clip}><rect width="400" height="54.6"/></clipPath>
+        <linearGradient id={clip + '-cream'} x2="0" y2="1">
+          <stop stopColor="#fffdf4"/>
+          <stop offset="1" stopColor="#ffe5b7"/>
+        </linearGradient>
+        <linearGradient id={clip + '-gold'} x2="0" y2="1">
+          <stop stopColor="#ffdf82"/>
+          <stop offset="1" stopColor="#ed8c23"/>
+        </linearGradient>
+        <path id={clip + '-P'} d="M0 0H39Q65 0 65 26Q65 53 39 53H25V71Q25 78 28 80H0Q3 78 3 71V9Q3 2 0 0ZM25 17V37H35Q43 37 43 27Q43 17 35 17Z"/>
+      </defs>
+      {left > 0 && <image href="/images/branding/pit-and-pour-logo.png" width="400" height="133.2"
+        clipPath={'url(#' + clip + ')'}/>}
+      {/* Flared lettering modeled on the holiday wordmark, without snow or lights. */}
+      <g transform="translate(44 57) scale(.6 .55)" fill={'url(#' + clip + '-cream)'}
+        fillRule="evenodd" stroke="#fff2d5" strokeWidth=".7" strokeLinejoin="round">
+        <use href={'#' + clip + '-P'}/>
+        <path d="M70 0H98Q95 2 95 9V71Q95 78 98 80H70Q73 78 73 71V9Q73 2 70 0Z"/>
+        <path d="M102 0H160V20Q158 17 151 17H142V71Q142 78 145 80H117Q120 78 120 71V17H111Q104 17 102 20Z"/>
+        <path fill={'url(#' + clip + '-gold)'} stroke="#ffc455"
+          d="M223 73Q211 81 195 81C157 81 154 48 180 36C155 4 203 -9 218 7Q234 24 207 38L221 51Q226 44 225 37H243Q240 50 232 60Q240 68 246 65L240 80H231ZM195 26C218 15 190 6 192 20ZM190 46C171 60 194 74 211 62Z"/>
+        <use href={'#' + clip + '-P'} x="253"/>
+        <path d="M354 0Q385 0 385 29V52Q385 81 354 81Q323 81 323 52V29Q323 0 354 0ZM354 17Q345 17 345 27V54Q345 64 354 64Q363 64 363 54V27Q363 17 354 17Z"/>
+        <path d="M390 0H418Q415 2 415 9V54Q415 64 424 64Q433 64 433 54V9Q433 2 430 0H458Q455 2 455 9V53Q455 81 424 81Q393 81 393 53V9Q393 2 390 0Z"/>
+        <path d="M462 0H497Q520 0 520 25Q520 42 507 48L522 76L526 80H499L487 52V71Q487 78 490 80H462Q465 78 465 71V9Q465 2 462 0ZM487 17V35H492Q500 35 500 26Q500 17 492 17Z"/>
+      </g>
+      <path d="M44 107H356" stroke="#ffbf56" strokeWidth="1.4"/>
+      <text x="200" y="123" textAnchor="middle" textLength="266" lengthAdjust="spacing"
+        fill="#ffe7b8" fontFamily="Arial, sans-serif" fontWeight="bold" fontSize="13">SMOKE • FOOD • BOURBON</text>
       {!left && <>
         <path d="M100 52 Q200 22 300 52 Q200 37 100 52" fill="#ed8834"/>
         <path fill="#ed8834" stroke="#251d26" strokeWidth="2" d="M184 55C160 51 161 32 174 20Q171 28 174 32C176 22 191 20 185 4C201 14 190 23 198 32Q196 26 199 20C199 32 216 46 188 55Z"/>
