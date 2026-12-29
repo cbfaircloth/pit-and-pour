@@ -21,6 +21,7 @@ import Esquites from "./pages/Esquites";
 import BirdDogSelectReserve from "./pages/BirdDogSelectReserve";
 import PenelopeBarrelStrength from "./pages/PenelopeBarrelStrength";
 import FlightLQRHouse from "./pages/FlightLQRHouse";
+import EagleRare10 from "./pages/EagleRare10";
 import GreenRiverWheated from "./pages/GreenRiverWheated";
 import Footer from "./components/Footer";
 import CollectionPage from "./components/CollectionPage";
@@ -269,6 +270,7 @@ if (
   }
 
   const BourbonReview = {
+    "/weekend-pour/eagle-rare-10-year": EagleRare10,
     "/weekend-pour/flight-lqr-house": FlightLQRHouse,
     "/weekend-pour/green-river-wheated": GreenRiverWheated,
   }[location.pathname];

@@ -1918,3 +1918,7 @@
     color: #000 !important;
   }
 }
+
+/* Keep the glass and label together in wide card crops. */
+.feature-photo[src$="/eaglerare.webp"],
+.collection-card img[src$="/eaglerare.webp"] { object-position: center 65%; }

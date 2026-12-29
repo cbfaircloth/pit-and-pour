@@ -36,4 +36,13 @@ export const bourbonReviews = [
     image: "/images/bourbon/greenriver-bottle-glass-ice.jpg",
     url: "/weekend-pour/green-river-wheated",
   },
+  {
+    id: "eagle-rare-10-year",
+    publishOrder: 5,
+    title: "Eagle Rare 10 Year",
+    description:
+      "Two bottles for Christmas, and I'd still buy another. Orange peel, maple and honey on the nose, a sweet sip and just enough spice to tickle the tongue. 10/10!",
+    image: "/images/bourbon/eaglerare.webp",
+    url: "/weekend-pour/eagle-rare-10-year",
+  },
 ];
